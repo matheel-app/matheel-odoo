@@ -22,3 +22,5 @@ Then Settings → Accounting → *ZATCA e-invoicing (Matheel)* → Register devi
 - On registration the company switches to *Round globally*, the way ZATCA computes VAT, so totals match to the halala.
 
 Pricing: the module is free (LGPL-3); live filing needs a Matheel plan (SAR 590/year per device). hello@matheel.app
+
+[What ZATCA integration costs](https://matheel.app/en/zatca-integration-cost), with a table for 1, 5 and 20 devices.
