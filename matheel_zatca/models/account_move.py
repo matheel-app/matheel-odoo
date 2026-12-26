@@ -407,8 +407,10 @@ class AccountMove(models.Model):
             )
         return taxes.matheel_tax_category, taxes.matheel_exemption_code
 
-    def _matheel_qr_png(self):
-        """The ZATCA QR as a base64 PNG for the printed invoice."""
-        self.ensure_one()
-        png = self.env["ir.actions.report"].barcode("QR", self.matheel_qr, width=180, height=180)
-        return base64.b64encode(png).decode()
+    @api.depends("matheel_qr", "matheel_state")
+    def _compute_qr_code_str(self):
+        """Prints the QR ZATCA accepted; until then none, so Odoo's Saudi layout says the paper is not a legal document."""
+        ours = self.filtered("matheel_state")  # invoices from before Matheel keep the QR Odoo gave them
+        super(AccountMove, self - ours)._compute_qr_code_str()
+        for move in ours:
+            move.l10n_sa_qr_code_str = move.matheel_qr if move.matheel_state in DONE else ""
