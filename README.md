@@ -21,4 +21,4 @@ Then Settings → Accounting → *ZATCA e-invoicing (Matheel)* → Register devi
   token) never forks. Network errors, 409, 429 and 5xx are retried; ZATCA rejections show on the invoice.
 - On registration the company switches to *Round globally*, the way ZATCA computes VAT, so totals match to the halala.
 
-Pricing: the module is free (LGPL-3); live filing needs a Matheel plan (SAR 590/year per device). hello@matheel.app
+Pricing: the module is free (LGPL-3); live filing needs a Matheel plan (SAR 990/year per device). hello@matheel.app
